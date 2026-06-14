@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Workforce Management System</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <h1>
+            <i class="fa-solid fa-users"></i>
+             Workforce Management System
+        </h1>
+
+        <p>
+            Manage employee shifts, overtime tracking, and weekly workforce reports
+        </p>
+
+        <button id="themeBtn" class="theme-btn">
+
+    🌙 Dark Mode
+
+</button>
+
+    </header>
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h3>👥 Total Employees</h3>
+            <span id="empCount">0</span>
+        </div>
+
+        <div class="card">
+            <h3>📅 Total Entries</h3>
+            <span id="entryCount">0</span>
+        </div>
+
+        <div class="card">
+            <h3>📊 Total Working Days</h3>
+            <span id="workingDays">0</span>
+        </div>
+
+        <div class="card">
+            <h3>⏰ Total OT Hours</h3>
+            <span id="totalOtHours">0</span>
+        </div>
+        <div class="card">
+    <h3> 🕒 Avg OT Hours</h3>
+    <span id="avgOtHours">0</span>
+</div>
+
+    </section>
+
+    <!-- TOP OT EMPLOYEES -->
+
+    <section class="section top-employee-section">
+
+    <h2 class="section-title">
+        <i class="fa-solid fa-trophy"></i>
+        Top OT Employees
+    </h2>
+
+    <div id="rankingContainer">
+
+    </div>
+
+</section>
+
+    <!-- FORM + TABLE LAYOUT -->
+
+    <div class="main-layout">
+
+        <!-- EMPLOYEE ENTRY FORM -->
+
+        <section class="section form-section">
+
+            <h2 class="section-title">
+                <i class="fa-solid fa-user-plus"></i>
+                Employee Entry Form
+            </h2>
+
+            <form id="shiftForm">
+
+                <div class="form-group">
+
+                    <label>Employee Name</label>
+
+                    <select id="employee">
+                        <option value="">Select Employee</option>
+                        <option>Emp001 - Siva</option>
+                        <option>Emp002 - Ravi</option>
+                        <option>Emp003 - Kumar</option>
+                        <option>Emp004 - Arun</option>
+                        <option>Emp005 - Arun</option>
+                        <option>Emp006 - Vijay</option>
+                        <option>Emp007 - Priya</option>
+                        <option>Emp008 - Anjali</option>
+                        <option>Emp009 - Rahul</option>
+                        <option>Emp010 - Sneha</option> 
+                        <option>Emp011 - Meera</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Work Date</label>
+
+                    <input
+                        type="date"
+                        id="date">
+                    <small id="dayDisplay"></small>
+                      <div id="holidayMessage"></div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Overtime</label>
+
+                    <select id="ot">
+                        <option value="0">0 OT</option>
+                        <option value="1">1 OT (4 Hours)</option>
+                        <option value="2">2 OT (8 Hours)</option>
+                    </select>
+
+                </div>
+
+                <br>
+
+                <label>
+                    <strong>Select Shift</strong>
+                </label>
+
+                <div class="shift-container">
+
+                    <label class="shift-card">
+
+                        <input
+                            type="radio"
+                            name="shift"
+                            value="Shift 1">
+
+                        <h4>Shift 1</h4>
+
+                        <p>
+                            08:00 AM - 04:00 PM
+                        </p>
+
+                    </label>
+
+                    <label class="shift-card">
+
+                        <input
+                            type="radio"
+                            name="shift"
+                            value="Shift 2">
+
+                        <h4>Shift 2</h4>
+
+                        <p>
+                            04:00 PM - 12:00 AM
+                        </p>
+
+                    </label>
+
+                    <label class="shift-card">
+
+                        <input
+                            type="radio"
+                            name="shift"
+                            value="Shift 3">
+
+                        <h4>Shift 3</h4>
+
+                        <p>
+                            12:00 AM - 08:00 AM
+                        </p>
+
+                    </label>
+
+                </div>
+
+                <div class="buttons">
+
+                   
+                    <button
+    type="submit"
+    id="saveBtn"
+    class="save-btn">
+
+    Save Entry
+
+</button>
+<button
+    type="button"
+    id="cancelBtn"
+    class="delete-btn"
+    style="display:none;">
+
+    Cancel
+
+</button>
+
+                    <button
+                        type="button"
+                        id="clearBtn"
+                        class="delete-btn">
+
+                        Clear All Data
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- EMPLOYEE RECORDS -->
+
+        <section class="section table-section">
+
+            <h2 class="section-title">
+                <i class="fa-solid fa-table"></i>
+                Employee Records
+            </h2>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search Employee Name...">
+
+            </div>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Employee</th>
+                            <th>Date</th>
+                            <th>Shift</th>
+                            <th>OT</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="tableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- WEEKLY REPORT -->
+
+    <section class="section">
+
+        <h2 class="section-title">
+            <i class="fa-solid fa-chart-column"></i>
+            Weekly Report
+        </h2>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>Filter Employee</label>
+
+                <select id="reportEmployee">
+
+                    <option value="">
+                        All Employees
+                    </option>
+
+                   <option>Emp001 - Siva</option>
+                        <option>Emp002 - Ravi</option>
+                        <option>Emp003 - Kumar</option>
+                        <option>Emp004 - Arun</option>
+                        <option>Emp005 - Arun</option>
+                        <option>Emp006 - Vijay</option>
+                        <option>Emp007 - Priya</option>
+                        <option>Emp008 - Anjali</option>
+                        <option>Emp009 - Rahul</option>
+                        <option>Emp010 - Sneha</option> 
+                        <option>Emp011 - Meera</option> 
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="buttons">
+
+            <button
+                id="reportBtn"
+                class="report-btn"
+                type="button">
+
+                Generate Report
+
+            </button>
+
+            <button
+                id="pdfBtn"
+                class="save-btn"
+                type="button">
+
+                Export PDF
+
+            </button>
+
+        </div>
+
+        <div id="report">
+
+            <div class="empty">
+
+                Weekly report will appear here
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 HR Workforce Management System
+        </p>
+
+    </footer>
+
+</div>
+
+<div id="profileModal" class="profile-modal">
+
+    <div class="profile-content">
+
+        <span
+            class="close-profile"
+            onclick="closeProfile()">
+
+            &times;
+        </span>
+
+        <div id="profileDetails"></div>
+
+    </div>
+
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="script.js"></script>
+
+
+
+</body>
+
+</html>
